@@ -174,7 +174,8 @@ Use na venda conforme o que já está **ligado naquele cliente**:
 |---------|-----|
 | `presentacao/apresentacao_clientes.html` | Slides autoplay para gravar ou apresentar em TV |
 | `docs/ROTEIRO_VIDEO_APRESENTACAO.md` | Narração sugerida (voz Sandro) |
-| Vídeo `eleva_locker_apresentacao_clientes.mp4` | Demo gravada (artefato) |
+| Vídeo `eleva_locker_apresentacao_clientes.mp4` | Demo ~2 min com cenas: entregador, WhatsApp, retirada (fictícias) |
+| `presentacao/cenas/*.jpg` | Imagens das cenas — regenere com `gerar_video_apresentacao.py` |
 
 ---
 

@@ -24,6 +24,35 @@
 
 ---
 
+## Cena 1 — Entregador no locker (16 s) — **NOVO**
+
+**Tela:** Personagem fictício deposita pacote no compartimento aberto.
+
+**Narração:**  
+“O entregador ou a portaria escolhe o compartimento. A porta abre, o pacote entra — rápido e sem fila.”
+
+---
+
+## Cena 2 — WhatsApp no celular (16 s) — **NOVO**
+
+**Tela:** Morador recebe mensagem com código.
+
+**Narração:**  
+“Na hora, o morador recebe no WhatsApp: código de retirada e endereço do armário. Simples como uma conversa.”
+
+---
+
+## Cena 3 — Retirada no totem (16 s) — **NOVO**
+
+**Tela:** Morador no totem, compartimento aberto.
+
+**Narração:**  
+“De dia ou de noite: digita o código no totem, a porta abre e o pacote está lá. Retirada 24 horas.”
+
+> **Nota legal:** cenas do vídeo são **ilustrações com personagens fictícios** para demonstração comercial. Para material definitivo, substitua por vídeo gravado na bancada Matriz.
+
+---
+
 ## Slide 3 — A solução em 3 passos (15 s)
 
 **Tela:** Deposita → Notifica → Retira
