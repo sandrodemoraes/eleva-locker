@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELEVA LOCKER — Apresentação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --verde-escuro: #0a2e24;
+      --verde: #12a366;
+      --verde-claro: #3dd68c;
+      --branco: #f7faf9;
+      --cinza: #8ba89e;
+      --slide-dur: 12s;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--verde-escuro);
+      color: var(--branco);
+      overflow: hidden;
+    }
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 4rem 6rem;
+      opacity: 0;
+      transform: scale(0.98);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      pointer-events: none;
+      text-align: center;
+      background: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(18, 163, 102, 0.18), transparent),
+                  linear-gradient(165deg, #0a2e24 0%, #061a14 100%);
+    }
+    .slide.active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+      z-index: 1;
+    }
+  .brand {
+      font-size: 0.85rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--verde-claro);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      max-width: 14ch;
+      margin-bottom: 1rem;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      color: var(--branco);
+    }
+    .subtitle {
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      color: var(--cinza);
+      max-width: 36rem;
+      line-height: 1.5;
+    }
+    .hero-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 0 24px rgba(61, 214, 140, 0.4));
+    }
+    .steps {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .step {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(61, 214, 140, 0.25);
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      min-width: 160px;
+    }
+    .step strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--verde-claro);
+      margin-bottom: 0.35rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+      max-width: 56rem;
+      text-align: left;
+    }
+    .card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      border-left: 4px solid var(--verde);
+    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 0.4rem; color: var(--verde-claro); }
+    .card p { font-size: 0.95rem; color: var(--cinza); line-height: 1.45; }
+    table.planos {
+      margin-top: 2rem;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    table.planos th, table.planos td {
+      padding: 0.65rem 1.25rem;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    table.planos th {
+      background: rgba(18, 163, 102, 0.25);
+      color: var(--verde-claro);
+    }
+    .cta {
+      margin-top: 2rem;
+      font-size: 1.35rem;
+      color: var(--verde-claro);
+      font-weight: 600;
+    }
+    .progress {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      background: var(--verde);
+      width: 0%;
+      z-index: 10;
+      transition: width 0.1s linear;
+    }
+    .counter {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 2rem;
+      font-size: 0.8rem;
+      color: var(--cinza);
+      z-index: 10;
+    }
+    .logo-mark {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--verde), var(--verde-claro));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 32px rgba(18, 163, 102, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+    <section class="slide active" data-i="0">
+      <div class="logo-mark">EL</div>
+      <p class="brand">ELEVA LOCKER</p>
+      <h1>Encomendas inteligentes</h1>
+      <p class="subtitle">Receba, notifique e retire com segurança — 24 horas por dia.</p>
+    </section>
+
+    <section class="slide" data-i="1">
+      <div class="hero-icon">📦</div>
+      <h2>O desafio da portaria</h2>
+      <p class="subtitle">Pacotes acumulados, horários limitados, reclamações e zero rastreio. A última milha precisa de tecnologia.</p>
+    </section>
+
+    <section class="slide" data-i="2">
+      <h2>Três passos simples</h2>
+      <div class="steps">
+        <div class="step"><strong>1</strong>Deposita</div>
+        <div class="step"><strong>2</strong>Notifica</div>
+        <div class="step"><strong>3</strong>Retira</div>
+      </div>
+      <p class="subtitle" style="margin-top:2rem">Operador ou entregador guarda o pacote; o morador recebe o código e busca quando quiser.</p>
+    </section>
+
+    <section class="slide" data-i="3">
+      <h2>Para o morador</h2>
+      <div class="grid-2">
+        <div class="card"><h3>24 horas</h3><p>Totem no condomínio, sem depender da portaria.</p></div>
+        <div class="card"><h3>WhatsApp</h3><p>Código e endereço do armário na hora.</p></div>
+        <div class="card"><h3>Código ou QR</h3><p>Retirada rápida na tela dedicada.</p></div>
+        <div class="card"><h3>Ajuda</h3><p>Botão direto para a portaria.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-i="4">
+      <h2>Para síndico e administradora</h2>
+      <p class="subtitle" style="max-width:40rem">Menos conflito, mais organização. Logs de depósito e retirada, relatórios de ocupação e visão de encomendas retidas.</p>
+    </section>
+
+    <section class="slide" data-i="5">
+      <h2>Painel para operação</h2>
+      <div class="grid-2">
+        <div class="card"><h3>Dashboard</h3><p>Visão em tempo real dos armários.</p></div>
+        <div class="card"><h3>Encomendas</h3><p>Depósito e retirada em poucos cliques.</p></div>
+        <div class="card"><h3>Multi-armário</h3><p>Vários pontos no mesmo condomínio.</p></div>
+        <div class="card"><h3>Perfis</h3><p>Administrador e operador com permissões.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-i="6">
+      <div class="hero-icon">⚡</div>
+      <h2>Hardware + IoT</h2>
+      <p class="subtitle">Compartimentos acionados por ESP32, monitoramento online, bancada validada de 8 a 64 portas — o mesmo padrão ELEVA em campo.</p>
+    </section>
+
+    <section class="slide" data-i="7">
+      <h2>Totem profissional</h2>
+      <p class="subtitle">Tablet em modo quiosque, interface ELEVA, fluxo guiado para depósito e retirada — experiência de produto, não planilha.</p>
+    </section>
+
+    <section class="slide" data-i="8">
+      <h2>Offline-first</h2>
+      <p class="subtitle">O armário opera na rede local. Internet é para WhatsApp e gestão remota — a operação do condomínio não para quando o link cai.</p>
+    </section>
+
+    <section class="slide" data-i="9">
+      <h2>Plataforma que escala</h2>
+      <div class="grid-2">
+        <div class="card"><h3>Multi-empresa</h3><p>Vários clientes B2B na mesma operação ELEVA.</p></div>
+        <div class="card"><h3>Multi-site</h3><p>Condomínios em todo o Brasil.</p></div>
+        <div class="card"><h3>API v1</h3><p>Integrações e monitoramento.</p></div>
+        <div class="card"><h3>Backup</h3><p>Rotina automática e segurança de dados.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-i="10">
+      <h2>Planos mensais</h2>
+      <table class="planos">
+        <tr><th>Plano</th><th>A partir de</th><th>Para quem</th></tr>
+        <tr><td>Starter</td><td>R$ 199/mês</td><td>1 armário, condomínio piloto</td></tr>
+        <tr><td>Profissional</td><td>R$ 499/mês</td><td>Rede de armários</td></tr>
+        <tr><td>Enterprise</td><td>Sob medida</td><td>Administradoras e escala</td></tr>
+      </table>
+      <p class="subtitle" style="margin-top:1.5rem;font-size:0.95rem">Add-ons: WhatsApp e locação de hardware.</p>
+    </section>
+
+    <section class="slide" data-i="11">
+      <h2>Segurança & LGPD</h2>
+      <p class="subtitle">Auditoria de ações, proteção de acesso, política de privacidade e trilha de adequação aos dados dos moradores.</p>
+    </section>
+
+    <section class="slide" data-i="12">
+      <p class="brand">ELEVA LOCKER</p>
+      <h2>Agende uma demonstração</h2>
+      <p class="cta">Veja o sistema na bancada ou no seu condomínio piloto.</p>
+      <p class="subtitle" style="margin-top:1.5rem">elevalocker.com · contato comercial ELEVA</p>
+    </section>
+  </div>
+
+  <div class="progress" id="progress"></div>
+  <div class="counter" id="counter">1 / 13</div>
+
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    const progress = document.getElementById("progress");
+    const counter = document.getElementById("counter");
+    const SLIDE_MS = 12000;
+    let index = 0;
+    let tick = 0;
+
+    function show(i) {
+      slides.forEach((s, j) => s.classList.toggle("active", j === i));
+      counter.textContent = `${i + 1} / ${slides.length}`;
+      tick = 0;
+    }
+
+    show(0);
+
+    setInterval(() => {
+      tick += 100;
+      const pct = (tick / SLIDE_MS) * 100;
+      progress.style.width = pct + "%";
+      if (tick >= SLIDE_MS) {
+        index = (index + 1) % slides.length;
+        show(index);
+      }
+    }, 100);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") {
+        index = (index + 1) % slides.length;
+        show(index);
+      }
+      if (e.key === "ArrowLeft") {
+        index = (index - 1 + slides.length) % slides.length;
+        show(index);
+      }
+    });
+  </script>
+</body>
+</html>
