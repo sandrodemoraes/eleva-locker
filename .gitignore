@@ -21,6 +21,10 @@ logs/
 # Uploads
 uploads/
 
+# Slides temporários do gerador de vídeo
+presentacao/slides_png/
+presentacao/slides_concat.txt
+
 # Arquivos temporários
 *.log
 Thumbs.db

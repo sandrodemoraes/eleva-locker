@@ -127,7 +127,21 @@ def main():
     mp4_art.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(mp4_v2, mp4_art)
     shutil.copy(mp4_v2, mp4_art_v2)
+
+    wa = ROOT / "ELEVA_LOCKER_apresentacao_whatsapp.mp4"
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-i", str(mp4_v2),
+            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an",
+            str(wa),
+        ],
+        check=True,
+        capture_output=True,
+    )
+    shutil.copy(wa, Path("/opt/cursor/artifacts/ELEVA_LOCKER_apresentacao_whatsapp.mp4"))
+
     print(f"OK: {mp4_v2} (~{sum(durations)}s)")
+    print(f"OK: {wa} (WhatsApp)")
     print(f"OK: {mp4_art}")
 
 
