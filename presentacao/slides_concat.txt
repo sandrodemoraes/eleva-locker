@@ -1,0 +1,17 @@
+file '/agent/repos/eleva-locker/presentacao/slides_png/frame_01.png'
+duration 10
+file '/agent/repos/eleva-locker/presentacao/slides_png/frame_02.png'
+duration 16
+file '/agent/repos/eleva-locker/presentacao/slides_png/frame_03.png'
+duration 8
+file '/agent/repos/eleva-locker/presentacao/slides_png/frame_04.png'
+duration 16
+file '/agent/repos/eleva-locker/presentacao/slides_png/frame_05.png'
+duration 16
+file '/agent/repos/eleva-locker/presentacao/slides_png/frame_06.png'
+duration 10
+file '/agent/repos/eleva-locker/presentacao/slides_png/frame_07.png'
+duration 10
+file '/agent/repos/eleva-locker/presentacao/slides_png/frame_08.png'
+duration 12
+file '/agent/repos/eleva-locker/presentacao/slides_png/frame_08.png'
