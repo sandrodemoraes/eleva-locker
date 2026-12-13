@@ -29,18 +29,17 @@ timeout /t 5 /nobreak >nul
 goto espera_rede
 
 :rede_ok
-echo  Rede OK. Subindo site + tunel...
+echo  Rede OK. Subindo watchdog (site + tunel)...
 echo  Rede OK>> "%LOG%"
 
 :sobe
-REM Pequena folga extra para DNS / Cloudflare
+REM Folga extra para DNS / Cloudflare
 timeout /t 10 /nobreak >nul
 
-start "elevacam — Site" cmd /k "%~dp0INICIAR_SITE.bat"
-timeout /t 6 /nobreak >nul
-start "elevacam — Tunel" cmd /k "%~dp0..\..\deploy\eleva-cam\INICIAR_TUNNEL.bat"
+REM Watchdog sobe e reinicia se Flask ou cloudflared caírem
+start "elevacam — Watchdog" /min cmd /c "%~dp0INICIAR_WATCHDOG.bat"
 
-echo  Site e tunel iniciados. Deixe as janelas abertas.
-echo  Iniciados OK>> "%LOG%"
+echo  Watchdog iniciado. Site e tunel sobem sozinhos e reiniciam se cairem.
+echo  Watchdog OK>> "%LOG%"
 endlocal
 exit /b 0

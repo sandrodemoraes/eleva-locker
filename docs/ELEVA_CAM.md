@@ -33,14 +33,17 @@ Usamos o domínio já registrado **`elevalocker.com.br`** com subdomínio:
 
 ## Como ligar o stream
 
-1. Suba o site: `tools\eleva-cam\INICIAR_SITE.bat`
-2. Transmita com OBS ou `INICIAR_STREAM.bat` (MediaMTX + ffmpeg)
+1. No PC: `tools\eleva-cam\INSTALAR_WATCHDOG.bat` (mantém Flask + tunnel)
+2. Transmita com OBS (`--startstreaming` + chave fixa) ou `INICIAR_STREAM.bat`
 3. Painel → **Câmeras** → edite Serra
-4. Preencha `youtube_video_id` com o ID da live
+4. Preencha **URL do canal** com `https://www.youtube.com/channel/UCZwD7aldN9u3Wyl0UneT_Cg`  
+   (o site embute a live atual; Video ID é só fallback)
 5. Defina `stream_status` = `online`
 6. Abra `/eleva-cam`
 
-Enquanto o ID estiver vazio, o site mostra placeholder “Em breve ao vivo”.
+Sem canal UC… e sem Video ID, o site mostra placeholder “Em breve ao vivo”.
+
+Ops / reboot / erro 1033: **`docs/ELEVA_CAM_AUTOINICIO.md`**
 
 ## Modelo de dados
 
