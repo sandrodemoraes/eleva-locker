@@ -459,37 +459,39 @@ def criar_banco():
             "Câmera ao vivo da Serra do Rio do Rastro vista da base, em Lauro Müller/SC. "
             "Primeiro ponto da rede Eleva Cam.",
             "",
-            "",
-            "offline",
+            "https://www.youtube.com/channel/UCZwD7aldN9u3Wyl0UneT_Cg",
+            "online",
             -28.3925,
             -49.3967,
             1,
             1
         ))
 
-    # Live YouTube atual da Serra (ID muda a cada transmissão nova)
+    # Canal YouTube da Serra — embed usa live_stream?channel=UC… (sem atualizar Video ID)
     cursor.execute(
         """
         UPDATE cameras
-        SET youtube_video_id = ?,
+        SET youtube_channel_url = ?,
             stream_status = 'online',
             atualizado_em = CURRENT_TIMESTAMP
         WHERE slug = ?
           AND (
-            youtube_video_id IS NULL
-            OR youtube_video_id = ''
-            OR youtube_video_id = ?
+            youtube_channel_url IS NULL
+            OR youtube_channel_url = ''
+            OR youtube_channel_url NOT LIKE '%UCZwD7aldN9u3Wyl0UneT_Cg%'
           )
         """,
-        ("KKQYRgoRgOo", "serra-do-rio-do-rastro", "3zujQ8SFe4g"),
+        (
+            "https://www.youtube.com/channel/UCZwD7aldN9u3Wyl0UneT_Cg",
+            "serra-do-rio-do-rastro",
+        ),
     )
 
-    # Corrige typo 0 vs o no ID anterior
+    # Corrige typo 0 vs o no Video ID antigo (só fallback se embed do canal falhar)
     cursor.execute(
         """
         UPDATE cameras
         SET youtube_video_id = ?,
-            stream_status = 'online',
             atualizado_em = CURRENT_TIMESTAMP
         WHERE slug = ?
           AND youtube_video_id = ?

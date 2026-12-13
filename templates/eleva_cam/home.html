@@ -17,9 +17,9 @@
     </header>
 
     <div class="cam-hero-media" aria-hidden="true">
-        {% if destaque and destaque.youtube_video_id %}
+        {% if destaque_embed %}
         <iframe
-            src="https://www.youtube.com/embed/{{ destaque.youtube_video_id }}?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&playsinline=1"
+            src="{{ destaque_embed }}"
             title="{{ destaque.nome }} ao vivo"
             allow="autoplay; encrypted-media; picture-in-picture"
             allowfullscreen></iframe>

@@ -314,12 +314,14 @@ tbody tr:hover { background: #f8fbff; }
 
             <div class="linha">
                 <div class="campo">
-                    <label>YouTube Video ID</label>
+                    <label>YouTube Video ID (fallback)</label>
                     <input type="text" name="youtube_video_id" id="youtube_video_id" placeholder="ex: dQw4w9WgXcQ">
+                    <small style="color:#777;">Só se o embed do canal falhar. Preferir canal UC… abaixo.</small>
                 </div>
                 <div class="campo">
-                    <label>URL do canal YouTube</label>
-                    <input type="url" name="youtube_channel_url" id="youtube_channel_url">
+                    <label>URL do canal YouTube (recomendado)</label>
+                    <input type="url" name="youtube_channel_url" id="youtube_channel_url" placeholder="https://www.youtube.com/channel/UC…">
+                    <small style="color:#777;">Com UC… o site usa a live atual sozinho (sem atualizar o Video ID).</small>
                 </div>
             </div>
 

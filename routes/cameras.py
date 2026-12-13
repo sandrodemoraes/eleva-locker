@@ -16,6 +16,7 @@ from flask import (
 
 from services.camera_service import CameraService, STREAM_STATUS
 from services.clima_service import buscar_clima
+from services.youtube_embed import embed_src
 
 cameras_bp = Blueprint("cameras", __name__)
 
@@ -181,6 +182,9 @@ def eleva_cam_home():
         cameras = []
 
     destaque = cameras[0] if cameras else None
+    destaque_embed = (
+        embed_src(destaque, autoplay=1, mute=1, controls=0) if destaque else None
+    )
     clima = None
     if request.args.get("sem_clima") != "1":
         clima = _clima_da_camera(destaque)
@@ -199,6 +203,7 @@ def eleva_cam_home():
             "eleva_cam/home.html",
             cameras=cameras,
             destaque=destaque,
+            destaque_embed=destaque_embed,
             clima=clima,
             **seo,
         )
@@ -210,6 +215,7 @@ def eleva_cam_home():
                 "eleva_cam/home.html",
                 cameras=cameras,
                 destaque=destaque,
+                destaque_embed=destaque_embed,
                 clima=None,
                 **seo,
             )
@@ -230,6 +236,7 @@ def eleva_cam_camera(slug):
             "eleva_cam/home.html",
             cameras=CameraService.listar(apenas_ativas=True),
             destaque=None,
+            destaque_embed=None,
             clima=None,
             erro="Câmera não encontrada ou indisponível.",
             **_eleva_cam_seo("/eleva-cam"),
@@ -240,6 +247,7 @@ def eleva_cam_camera(slug):
         if item["id"] != camera["id"]
     ]
 
+    camera_embed = embed_src(camera, autoplay=1, mute=0)
     clima = None
     if request.args.get("sem_clima") != "1":
         clima = _clima_da_camera(camera)
@@ -255,6 +263,7 @@ def eleva_cam_camera(slug):
         return render_template(
             "eleva_cam/camera.html",
             camera=camera,
+            camera_embed=camera_embed,
             outras=outras,
             clima=clima,
             **seo,
@@ -264,6 +273,7 @@ def eleva_cam_camera(slug):
         return render_template(
             "eleva_cam/camera.html",
             camera=camera,
+            camera_embed=camera_embed,
             outras=outras,
             clima=None,
             **seo,

@@ -18,9 +18,9 @@
 
 <section class="cam-section cam-watch">
     <div class="cam-player">
-        {% if camera.youtube_video_id %}
+        {% if camera_embed %}
         <iframe
-            src="https://www.youtube.com/embed/{{ camera.youtube_video_id }}?autoplay=1&mute=0&rel=0&modestbranding=1&playsinline=1"
+            src="{{ camera_embed }}"
             title="{{ camera.nome }} ao vivo"
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowfullscreen></iframe>
@@ -32,7 +32,7 @@
                     {% if camera.stream_status == 'manutencao' %}
                     Câmera em manutenção. O stream volta em breve.
                     {% else %}
-                    Stream ainda não configurado. Informe o ID do YouTube Live no painel.
+                    Stream ainda não configurado. Informe a URL do canal YouTube (UC…) no painel.
                     {% endif %}
                 </p>
             </div>
